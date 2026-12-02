@@ -3,7 +3,7 @@ export const personalInfo = {
   title: "Full-Stack Developer",
   initials: "MM",
   tagline: "Building Beautiful,\nFast Interfaces",
-  bio: "Full Stack Developer specializing in Automation Engineering and Devops operations.",
+  bio: "Full Stack Developer specializing in Automation Engineering, Data Analysis and Devops operations.",
   location: "Nairobi, Kenya",
   timezone: "EAT (UTC+3)",
   email: "moenmburu41@gmail.com",
@@ -15,13 +15,13 @@ export const personalInfo = {
 }
 
 export const stats = [
-  { label: "Years Experience", value: "3+" },
+  { label: "Years Experience", value: "4" },
   { label: "Projects Worked On", value: "15+" },
   { label: "Happy Clients", value: "10+" },
 ]
 
 export const skills = {
-  frontend: ["React", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS"],
+  frontend: ["React", "JavaScript", "TypeScript", "Go", "C++", "Tailwind CSS", "Python"],
   backend: ["Node.js", "Django", "Java"],
   database: ["MySQL", "PostgreSQL", "Oracle"],
   automation: ["n8n", "Playwright", "Puppeteer", "Selenium"],
