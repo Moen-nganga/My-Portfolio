@@ -1,101 +1,118 @@
-import { motion } from 'framer-motion'
-import { process } from '../data'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle } from 'lucide-react'
+import { process as steps } from '../data'
 
 export default function Process() {
-  const Div = ({ children, className }) => <div className={className}>{children}</div>
-  const Span = ({ children, className }) => <span className={className}>{children}</span>
+  const [activeIndex, setActiveIndex] = useState(0)
+  const active = steps[activeIndex]
 
   return (
-    <section id="process" className="py-24 px-6">
-      <Div className="max-w-5xl mx-auto">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <Div className="flex items-center gap-3 mb-4">
-            <Div className="h-px w-8 bg-primary" />
-            <Span className="text-primary text-sm font-medium uppercase tracking-wider">How I Work</Span>
-          </Div>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">My Process</h2>
-          <p className="text-gray-400 text-lg max-w-xl">
-            A clear, structured approach to every project, so you always know what to expect.
-          </p>
-        </motion.div>
-
-        {/* Steps Timeline */}
-        <Div className="relative pl-8 sm:pl-12">
-          {/* Vertical line */}
-          <Div className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-white/10" />
-
-          {process.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="relative mb-10 last:mb-0"
+    <section className="flex flex-col lg:flex-row min-h-screen lg:h-screen pt-16 lg:pt-0">
+      <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto custom-scroll lg:w-[22rem] lg:shrink-0 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#0a0a0a]">
+        {steps.map((item, i) => {
+          const isActive = i === activeIndex
+          return (
+            <button
+              key={item.step}
+              onClick={() => setActiveIndex(i)}
+              className={`relative shrink-0 text-left px-6 lg:px-10 py-6 lg:py-10 border-r lg:border-r-0 lg:border-b border-white/5 transition-colors duration-300 ${
+                isActive ? 'bg-white/[0.04]' : 'hover:bg-white/[0.02]'
+              }`}
             >
-              {/* Timeline marker */}
-              <Div className="absolute -left-8 sm:-left-12 top-6 w-[15px] h-[15px] rounded-full border-2 border-primary bg-[#0a0a0a]" />
+              {isActive && (
+                <motion.span
+                  layoutId="process-indicator"
+                  className="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"
+                />
+              )}
+              <span className="flex items-center gap-3 text-[10px] font-mono tracking-[0.25em] text-gray-500">
+                {String(item.step).padStart(3, '0')}
+                <span className="text-gray-600">{item.duration}</span>
+              </span>
+              <span
+                className={`block mt-3 text-lg lg:text-2xl font-semibold uppercase leading-tight transition-colors duration-300 ${
+                  isActive ? 'text-white' : 'text-white/20'
+                }`}
+              >
+                {item.title}
+              </span>
+            </button>
+          )
+        })}
+      </div>
 
-              <Div className="bg-white/5 border border-white/10 rounded-xl p-6 flex flex-col gap-4 hover:border-primary/50 transition-colors duration-200">
+      <div className="relative flex-1 overflow-y-auto custom-scroll bg-[#0a0a0a]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.step}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.35 }}
+            className="px-8 sm:px-12 lg:px-16 py-12 lg:py-16 max-w-4xl"
+          >
+            <div className="flex items-center gap-4">
+              <p className="text-xs font-mono tracking-widest text-gray-500">
+                /{String(active.step).padStart(3, '0')}
+              </p>
+              <span className="border border-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-gray-400">
+                {active.duration}
+              </span>
+            </div>
 
-                {/* Step badge + duration */}
-                <Div className="flex items-center justify-between flex-wrap gap-2">
-                  <Span className="inline-block border border-primary/40 text-primary text-[11px] font-medium uppercase tracking-wider px-3 py-1 rounded-full">
-                    Step 0{item.step}
-                  </Span>
-                  <Span className="text-xs text-gray-500 border border-white/10 px-2.5 py-1 rounded-full">
-                    {item.duration}
-                  </Span>
-                </Div>
+            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-7xl font-semibold tracking-tight leading-[1.05]">
+              {active.title}
+            </h1>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold text-white">{item.title}</h3>
+            <p className="mt-6 text-gray-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+              {active.description}
+            </p>
 
-                {/* Description */}
-                <p className="text-gray-400 text-sm leading-relaxed">{item.description}</p>
+            <div className="mt-12 pt-6 border-t border-white/10 grid gap-12 sm:grid-cols-2">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-gray-500">
+                  Activities
+                </p>
+                <ul className="mt-6 flex flex-col gap-5">
+                  {active.activities.map((activity, i) => (
+                    <motion.li
+                      key={activity}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}
+                      className="flex items-start gap-4"
+                    >
+                      <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                      <span className="text-lg font-semibold text-white">{activity}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
 
-                {/* Activities */}
-                <Div>
-                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Activities</p>
-                  <Div className="flex flex-wrap gap-2">
-                    {item.activities.map((activity, j) => (
-                      <Span
-                        key={j}
-                        className="border border-white/15 text-gray-300 text-xs px-3 py-1 rounded-full"
-                      >
-                        {activity}
-                      </Span>
-                    ))}
-                  </Div>
-                </Div>
-
-                {/* Deliverables */}
-                <Div className="pt-4 mt-1 border-t border-white/10">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-2">Deliverables</p>
-                  <Div className="flex flex-col gap-1.5">
-                    {item.deliverables.map((deliverable, j) => (
-                      <Div key={j} className="flex items-center gap-2 text-sm text-gray-300">
-                        <CheckCircle size={12} className="text-primary shrink-0" />
-                        {deliverable}
-                      </Div>
-                    ))}
-                  </Div>
-                </Div>
-              </Div>
-            </motion.div>
-          ))}
-        </Div>
-
-      </Div>
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-gray-500">
+                  Deliverables
+                </p>
+                <ul className="mt-6 flex flex-col gap-5">
+                  {active.deliverables.map((deliverable, i) => (
+                    <motion.li
+                      key={deliverable}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.2 + i * 0.07 }}
+                      className="flex items-start gap-4"
+                    >
+                      <CheckCircle size={16} className="mt-1.5 text-primary shrink-0" />
+                      <span className="text-lg text-gray-300">{deliverable}</span>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   )
 }

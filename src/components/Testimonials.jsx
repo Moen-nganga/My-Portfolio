@@ -21,72 +21,73 @@ const testimonials = [
   },
 ]
 
-export default function Testimonials() {
-  const Div = ({ children, className }) => <div className={className}>{children}</div>
-  const Span = ({ children, className }) => <span className={className}>{children}</span>
-
+function TestimonialRow({ item, index }) {
   return (
-    <section id="testimonials" className="py-24 px-6 bg-white/[0.02]">
-      <Div className="max-w-7xl mx-auto">
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6 }}
+      className="grid gap-8 lg:gap-10 py-12 border-t border-white/10 lg:grid-cols-[3rem_minmax(0,1.6fr)_minmax(0,1fr)]"
+    >
+      <span className="hidden lg:block text-[11px] font-mono tracking-widest text-gray-600 pt-2">
+        {String(index + 1).padStart(2, '0')}
+      </span>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <Div className="flex items-center gap-3 mb-4">
-            <Div className="h-px w-8 bg-primary" />
-            <Span className="text-primary text-sm font-medium uppercase tracking-wider">Reviews and Ratings</Span>
-          </Div>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">Testimonials</h2>
-          <p className="text-gray-400 text-lg max-w-xl">
-            What clients say about working with me.
-          </p>
-        </motion.div>
+      <blockquote className="text-xl sm:text-2xl lg:text-3xl font-medium leading-snug text-white">
+        <span className="text-primary">“</span>
+        {item.text}
+        <span className="text-primary">”</span>
+      </blockquote>
 
-        {/* Cards */}
-        <Div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-white/5 border border-white/10 rounded-xl p-6 flex flex-col gap-4 hover:border-primary/50 transition-colors duration-200"
-            >
-              {/* Stars */}
-              <Div className="flex items-center gap-1">
-                {Array.from({ length: t.rating }).map((_, j) => (
-                  <Span key={j} className="text-yellow-400 text-sm">★</Span>
-                ))}
-              </Div>
-
-              {/* Quote */}
-              <p className="text-gray-300 text-sm leading-relaxed flex-1">
-                "{t.text}"
-              </p>
-
-              {/* Author */}
-              <Div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                <Div className="w-9 h-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center">
-                  <Span className="text-primary font-bold text-xs">
-                    {t.name.charAt(0)}
-                  </Span>
-                </Div>
-                <Div>
-                  <p className="text-white font-medium text-sm">{t.name}</p>
-                  <p className="text-gray-500 text-xs">{t.role}</p>
-                </Div>
-              </Div>
-            </motion.div>
+      <div className="flex flex-col justify-between gap-8">
+        <div className="flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
+          {Array.from({ length: item.rating }).map((_, j) => (
+            <span key={j} className="text-yellow-400 text-sm">★</span>
           ))}
-        </Div>
+        </div>
 
-      </Div>
+        <div className="flex items-center gap-4">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20">
+            <span className="text-primary font-semibold">{item.name.charAt(0)}</span>
+          </div>
+          <div>
+            <p className="text-white font-semibold">{item.name}</p>
+            <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-widest text-gray-500">
+              {item.role}
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
+export default function Testimonials() {
+  return (
+    <section className="px-6 sm:px-10 lg:px-14 pt-24 lg:pt-14 pb-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="mb-14 flex flex-col gap-6"
+      >
+        <p className="text-xs font-mono tracking-widest text-gray-500">
+          /Reviews and ratings ({String(testimonials.length).padStart(2, '0')})
+        </p>
+        <h1 className="text-5xl sm:text-6xl lg:text-8xl font-semibold tracking-tight leading-[0.95]">
+          Client <span className="text-primary">/</span>Reviews.
+        </h1>
+        <p className="text-gray-400 text-base sm:text-lg leading-relaxed max-w-xl">
+          What clients say about working with me.
+        </p>
+      </motion.div>
+
+      <div className="border-b border-white/10">
+        {testimonials.map((item, i) => (
+          <TestimonialRow key={item.name} item={item} index={i} />
+        ))}
+      </div>
     </section>
   )
 }

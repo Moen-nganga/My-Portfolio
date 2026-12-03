@@ -11,7 +11,7 @@ export default {
         "primary-dark": "#e01515",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
+        sans: ['Rubik', 'system-ui', 'sans-serif'],
       },
     },
   },
